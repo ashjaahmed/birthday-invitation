@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our little Princess’s birthday</title>
+<meta name="claude:search" content="A pink birthday invitation card for a little girl, with balloons, bunting, a photo space and date, time and venue. The guest’s name appears on a To line taken from the link.">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--page:#f9d9e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#3a1d2a}}
+:root[data-theme="dark"]{--page:#3a1d2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);font-family:Nunito,sans-serif;color:#4a2b38;padding:16px;text-align:center}
+.card{position:relative;overflow:hidden;max-width:460px;margin:auto;background:#fff6f8;border-radius:230px 230px 18px 18px;padding:80px 28px 28px;border:8px solid #fff;outline:2px solid #d9a441;outline-offset:-16px}
+.bunting{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;gap:4px}
+.bunting i{width:22px;height:26px;background:#ee7fa6;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bunting i:nth-child(even){background:#e8b95a}
+.balloon{position:absolute;width:46px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f29bbb 45%,#e4719c)}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;height:60px;border-left:1px solid #c99}
+.gold{background:radial-gradient(circle at 35% 30%,#fff,#eec46c 45%,#c9952f)}
+.photo{width:170px;height:200px;margin:0 auto 14px;border-radius:85px 85px 12px 12px;border:4px solid #d9a441;background:#fbdde7;display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+h1,h2{font-family:"Berkshire Swash",cursive;font-weight:400;color:#c73f73;line-height:1.15}
+h1{font-size:2.9rem}h2{font-size:1.4rem}
+.to{display:flex;align-items:flex-end;gap:8px;margin:22px 0 14px;text-align:left;font-weight:700}
+.to span{flex:1;border-bottom:2px dotted #c73f73;font-family:"Berkshire Swash",cursive;font-weight:400;font-size:1.5rem;color:#c73f73;min-height:2rem;text-align:center;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px;text-align:left;margin-bottom:20px}
+dt{font-weight:700;color:#c73f73}
+dd{border-bottom:1px solid #d9a441;min-height:1.5rem}
+.note{background:#fbdde7;border-radius:12px;padding:12px;margin-top:12px}
+.cake{font-size:42px;margin:14px 0 4px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <b class="balloon" style="left:24px;top:150px" aria-hidden="true"></b>
+  <b class="balloon gold" style="right:24px;top:130px" aria-hidden="true"></b>
+
+  <div class="photo" id="photo">👑</div>
+  <p>Please join us to celebrate the</p>
+  <h1>Birthday</h1>
+  <p>of our little</p>
+  <h1>Princess</h1>
+
+  <div class="to">To <span id="guest"></span></div>
+  <dl>
+    <dt>📅 Date</dt><dd id="date"></dd>
+    <dt>🕒 Time</dt><dd id="time"></dd>
+    <dt>📍 Venue</dt><dd id="venue"></dd>
+  </dl>
+
+  <p>Come share the cake, the laughter and your blessings on her special day.</p>
+  <div class="cake" aria-hidden="true">🧸 🎂 🎈</div>
+  <h2 class="note">We look forward to celebrating with you!</h2>
+</main>
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+const EVENT = {
+  date: "",   // e.g. "Sunday, 10 January 2027"
+  time: "",   // e.g. "7:00 PM onwards"
+  venue: "",  // e.g. "Hotel name, area, city"
+  photo: ""   // e.g. "baby.jpg" or a data: URI
+};
+// ==================================
+
+["date","time","venue"].forEach(k => document.getElementById(k).textContent = EVENT[k]);
+if (EVENT.photo) {
+  const img = new Image();
+  img.src = EVENT.photo;
+  img.alt = "Birthday girl";
+  document.getElementById("photo").replaceChildren(img);
+}
+
+// Guest name: page.html?to=Rahul%20Sharma  or  link#Rahul-Sharma
+function showGuest() {
+  const fromQuery = new URLSearchParams(location.search).get("to");
+  let fromHash = location.hash.slice(1);
+  try { fromHash = decodeURIComponent(fromHash); } catch (e) {}
+  document.getElementById("guest").textContent = fromQuery || fromHash.replace(/-/g, " ");
+}
+addEventListener("hashchange", showGuest);
+showGuest();
+</script>
+</body>
+</html>
